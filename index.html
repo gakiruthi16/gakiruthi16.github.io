@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Data Analyst Portfolio</title>
+<style>
+:root{
+  --bg:#090d19;--surface:#111a2d;--surface2:#151f35;--ink:#f3f6ff;
+  --muted:#a8b3ca;--line:#273550;--blue:#55a6ff;--pink:#ff5ca8;
+  --chip:#192b49;--chip-ink:#c8e2ff;--glow:rgba(85,166,255,.16)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#172443 0%,transparent 35%),var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.2}
+.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+nav{position:sticky;top:0;z-index:10;background:rgba(9,13,25,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:800;letter-spacing:.02em}.brand span{color:var(--pink)}
+nav ul{display:flex;gap:25px;list-style:none;padding:0;margin:0}
+nav a{text-decoration:none;color:var(--muted);font-size:14px}nav a:hover{color:var(--blue)}
+.hero{padding:100px 0 82px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--blue);font-size:13px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 14px var(--pink)}
+.hero h1{font-size:clamp(42px,7vw,76px);letter-spacing:-.045em;margin:20px 0 18px;max-width:850px}
+.hero h1 .accent{background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:700px;color:var(--muted);font-size:18px;margin-bottom:30px}
+.actions{display:flex;gap:13px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 19px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;border:1px solid var(--line);transition:.2s}
+.btn.primary{background:linear-gradient(100deg,#3289ed,#7869ed);border:0;color:white;box-shadow:0 8px 28px var(--glow)}
+.btn:hover{transform:translateY(-2px);border-color:var(--blue)}
+section{padding:70px 0;border-top:1px solid rgba(39,53,80,.8)}
+.section-kicker{color:var(--pink);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+h2{font-size:clamp(28px,4vw,38px);margin:8px 0 10px}
+.sub{color:var(--muted);margin-bottom:30px;max-width:700px}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:linear-gradient(145deg,rgba(21,31,53,.96),rgba(15,23,40,.96));border:1px solid var(--line);border-radius:17px;padding:25px;box-shadow:0 12px 35px rgba(0,0,0,.12)}
+.card.featured{border-color:#3c6598;box-shadow:0 0 0 1px rgba(85,166,255,.08),0 18px 40px rgba(0,0,0,.18)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.num{font-size:12px;color:var(--blue);font-weight:800;letter-spacing:.1em}
+.status{font-size:11px;color:#ffc2df;border:1px solid rgba(255,92,168,.35);background:rgba(255,92,168,.09);padding:4px 9px;border-radius:30px}
+.card h3{font-size:21px;margin-bottom:12px}.card p{color:var(--muted);font-size:14px}
+.card ul{padding-left:19px;color:var(--muted);font-size:14px;margin:14px 0}
+.card li{padding:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.chip{font-size:12px;font-weight:650;color:var(--chip-ink);background:var(--chip);border:1px solid rgba(85,166,255,.12);padding:4px 10px;border-radius:30px}
+.project-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;font-size:14px;font-weight:700}
+.project-links a{color:var(--blue);text-decoration:none}.project-links a:hover{color:var(--pink)}
+.project-links .soon{color:var(--muted);font-weight:500}
+.skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.skill-card h3{font-size:16px;margin-bottom:13px}.skill-card{padding:20px}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.about-card p{color:var(--muted);margin-bottom:0}
+.education-line{padding:13px 0;border-bottom:1px solid var(--line)}
+.education-line:last-child{border:0}.education-line strong{display:block}.education-line span{color:var(--muted);font-size:13px}
+.contact{text-align:center}.contact .sub{margin:0 auto 25px}
+.contact .actions{justify-content:center}
+footer{padding:25px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:760px){.project-grid,.about-grid{grid-template-columns:1fr}.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:75px 0 65px}}
+@media(max-width:520px){.wrap{width:min(100% - 30px,1080px)}.nav-inner{height:auto;min-height:62px;align-items:flex-start;flex-direction:column;padding:12px 0}nav ul{gap:17px;flex-wrap:wrap}.hero h1{font-size:43px}.hero p{font-size:16px}.skill-grid{grid-template-columns:1fr}.card{padding:20px}section{padding:55px 0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-inner">
+  <div class="brand" id="navName">Your Name<span>.</span></div>
+  <ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow"><span class="dot"></span> Data Analyst Portfolio</div>
+  <h1>Hi, I'm <span class="accent" id="heroName">Your Name</span>.</h1>
+  <p>I use data to understand business problems and communicate useful insights. My work combines Python, SQL, PostgreSQL and data visualisation, with an interest in building practical AI-powered analytics tools.</p>
+  <div class="actions">
+    <a class="btn primary" href="#projects">Explore my projects</a>
+    <a class="btn" data-link="github" href="#" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" data-link="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</div></header>
+
+<section id="about"><div class="wrap">
+  <div class="section-kicker">A little about me</div><h2>Turning data into decisions.</h2>
+  <div class="about-grid">
+    <div class="card about-card">
+      <p>I'm an IT graduate currently pursuing an MSc in Data Analytics. I enjoy working through the full analysis process: cleaning data, querying databases, exploring patterns and presenting findings through dashboards. I'm building a project portfolio to strengthen my practical data analytics skills and prepare for professional opportunities.</p>
+    </div>
+    <div class="card">
+      <div class="education-line"><strong>BSc Information Technology</strong><span>Undergraduate degree</span></div>
+      <div class="education-line"><strong>MSc Data Analytics</strong><span>Currently pursuing</span></div>
+      <div class="education-line"><strong>Career focus</strong><span>Data Analyst · Business Intelligence · Data Science</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <div class="section-kicker">Selected work</div><h2>Projects</h2>
+  <p class="sub">Hands-on projects using real-world-style datasets, database queries and visual analytics.</p>
+  <div class="project-grid">
+    <article class="card featured">
+      <div class="card-top"><span class="num">01 · AI PROJECT</span><span class="status">In progress</span></div>
+      <h3>AI Business Analyst</h3>
+      <p>A prototype that lets users ask business questions in plain English and generates SQL for analysis of the Olist e-commerce database.</p>
+      <ul>
+        <li>Exploring natural-language-to-SQL generation with a locally run Ollama model.</li>
+        <li>Connecting Python and PostgreSQL through a Streamlit interface.</li>
+        <li>Building query validation and read-only database execution into the workflow.</li>
+      </ul>
+      <div class="chips"><span class="chip">Python</span><span class="chip">PostgreSQL</span><span class="chip">Streamlit</span><span class="chip">Ollama</span><span class="chip">Text-to-SQL</span></div>
+      <div class="project-links"><a data-repo="aiAnalyst" href="#" target="_blank" rel="noopener">GitHub repository ↗</a></div>
+    </article>
+
+    <article class="card">
+      <div class="card-top"><span class="num">02 · E-COMMERCE</span></div>
+      <h3>Olist E-commerce Analytics</h3>
+      <p>Exploration of an e-commerce marketplace dataset to understand orders, customers, payments, products, sellers and reviews.</p>
+      <ul>
+        <li>Loaded and organised multiple CSV datasets in PostgreSQL using Python.</li>
+        <li>Used SQL queries to investigate business questions across related tables.</li>
+        <li>Developed dashboard views for key business measures such as orders, revenue, customers and average order value.</li>
+      </ul>
+      <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">Data Analysis</span><span class="chip">Dashboarding</span></div>
+      <div class="project-links"><a data-repo="olist" href="#" target="_blank" rel="noopener">GitHub repository ↗</a><a data-demo="olist" href="#" target="_blank" rel="noopener" hidden>View dashboard ↗</a></div>
+    </article>
+
+    <article class="card">
+      <div class="card-top"><span class="num">03 · CUSTOMER ANALYTICS</span></div>
+      <h3>Customer Behaviour Analysis</h3>
+      <p>Analysed customer data to explore behaviour patterns and present useful business information in a Power BI dashboard.</p>
+      <ul>
+        <li>Cleaned and prepared data using Python in Jupyter Notebook.</li>
+        <li>Worked with PostgreSQL as part of the data workflow.</li>
+        <li>Created a Power BI dashboard to communicate customer behaviour insights.</li>
+      </ul>
+      <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">PostgreSQL</span><span class="chip">Power BI</span><span class="chip">Data Cleaning</span></div>
+      <div class="project-links"><a data-repo="customer" href="#" target="_blank" rel="noopener">GitHub repository ↗</a><a data-demo="customer" href="#" target="_blank" rel="noopener" hidden>View dashboard ↗</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="section-kicker">My toolkit</div><h2>Skills & tools</h2>
+  <p class="sub">Technologies I have used in coursework and hands-on projects.</p>
+  <div class="skill-grid">
+    <div class="card skill-card"><h3>Programming & analysis</h3><div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">R</span><span class="chip">Jupyter</span></div></div>
+    <div class="card skill-card"><h3>Databases & SQL</h3><div class="chips"><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">pgAdmin</span><span class="chip">Data querying</span></div></div>
+    <div class="card skill-card"><h3>Visualisation</h3><div class="chips"><span class="chip">Power BI</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">Dashboards</span></div></div>
+    <div class="card skill-card"><h3>Tools & apps</h3><div class="chips"><span class="chip">Streamlit</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Excel</span></div></div>
+    <div class="card skill-card"><h3>AI & automation</h3><div class="chips"><span class="chip">Ollama</span><span class="chip">LLM basics</span><span class="chip">Text-to-SQL</span></div></div>
+    <div class="card skill-card"><h3>Analysis workflow</h3><div class="chips"><span class="chip">Data cleaning</span><span class="chip">EDA</span><span class="chip">Business analysis</span><span class="chip">Data storytelling</span></div></div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <div class="section-kicker">Get in touch</div><h2>Let's connect.</h2>
+  <p class="sub">I'm interested in remote opportunities, internships and projects related to data analytics and business intelligence. Feel free to connect with me.</p>
+  <div class="actions">
+    <a class="btn primary" data-link="linkedin" href="#" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    <a class="btn" data-link="github" href="#" target="_blank" rel="noopener">Explore my GitHub</a>
+    <a class="btn" id="emailButton" href="#" hidden>Email me</a>
+  </div>
+</div></section>
+<footer><div class="wrap">© <span id="yr"></span> <span id="footName">Your Name</span> · Data Analyst Portfolio</div></footer>
+
+<script>
+// Add your real links below. Leave a value as "" until you are ready.
+const CONFIG = {
+  name: "Kiruthiga.M",
+  email: "gakiruthi16@gmail.com",
+  github: "https://github.com/gakiruthi16?utm_source=https://github.com",       // Example: https://github.com/yourusername
+  linkedin: "https://www.linkedin.com/in/kiruthiga-m-647511263/",     // Example: https://www.linkedin.com/in/yourprofile
+  repos: {
+    aiAnalyst: "https://github.com/gakiruthi16/AI-bussiness-analaysis.git",
+    olist: "https://github.com/gakiruthi16/E-commerce-Business-Intelligence.git",
+    customer: "https://github.com/gakiruthi16/customer_behaviour_analysis.git"
+  },
+  demos: {
+    olist: "",
+    customer: ""
+  }
+};
+
+function setLink(element, url, fallbackText) {
+  if (url) {
+    element.href = url;
+  } else {
+    element.removeAttribute("href");
+    element.classList.add("soon");
+    if (fallbackText) element.textContent = fallbackText;
+  }
+}
+document.querySelectorAll("[data-link]").forEach(a => {
+  const url = CONFIG[a.dataset.link];
+  if (url) a.href = url;
+  else a.hidden = true;
+});
+document.querySelectorAll("[data-repo]").forEach(a => {
+  setLink(a, CONFIG.repos[a.dataset.repo], "Repository link to be added");
+});
+document.querySelectorAll("[data-demo]").forEach(a => {
+  const url = CONFIG.demos[a.dataset.demo];
+  if (url) { a.href = url; a.hidden = false; }
+});
+if (CONFIG.email) {
+  const emailButton = document.getElementById("emailButton");
+  emailButton.href = "mailto:" + CONFIG.email;
+  emailButton.hidden = false;
+}
+document.getElementById("navName").textContent = CONFIG.name + ".";
+document.getElementById("heroName").textContent = CONFIG.name;
+document.getElementById("footName").textContent = CONFIG.name;
+document.getElementById("yr").textContent = new Date().getFullYear();
+document.title = CONFIG.name + " | Data Analyst Portfolio";
+</script>
+</body>
+</html>
